@@ -115,6 +115,10 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10 text-center text-xs text-blue-400 py-5">
         © {new Date().getFullYear()} All Star Kids Academy. All rights reserved.
+        <span className="mx-2">·</span>
+        <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+        <span className="mx-2">·</span>
+        <Link href="/terms" className="hover:text-white transition-colors">Terms &amp; SMS Terms</Link>
       </div>
     </footer>
   );
