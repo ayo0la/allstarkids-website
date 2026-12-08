@@ -1,23 +1,27 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Input, Textarea, Button } from "@heroui/react";
-import { CheckCircle } from "lucide-react";
+import { INTENTS, type IntentValue } from "@/lib/contact-intents";
+
+export { INTENTS };
+
+const VISIT_PLACEHOLDER = "Tell us which days and times work for you, and your child's age.";
+const DEFAULT_PLACEHOLDER = "How can we help?";
+
+function parseIntent(value: string | null): IntentValue {
+  return INTENTS.find((i) => i.value === value)?.value ?? "other";
+}
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-
-  useEffect(() => {
-    const msg = searchParams.get("message");
-    if (msg) setForm((prev) => ({ ...prev, message: msg }));
-  }, [searchParams]);
+  const prefill = searchParams.get("message");
+  const [intent, setIntent] = useState<IntentValue>(() => parseIntent(searchParams.get("intent")));
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState(prefill ?? "");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,14 +31,13 @@ function ContactFormInner() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ name, email, message, intent }),
       });
       if (!res.ok) {
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "Something went wrong.");
       }
       setStatus("success");
-      setForm({ name: "", email: "", message: "" });
     } catch (err: unknown) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");
@@ -43,72 +46,93 @@ function ContactFormInner() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 py-8">
-        <CheckCircle size={48} className="text-green-500" />
-        <p className="font-bold text-lg text-[#0a1628]">Message sent!</p>
-        <p className="text-slate-500 text-sm">We'll be in touch soon.</p>
+      <div role="status" className="rule py-6">
+        <p className="text-[22px] font-extrabold">Message sent.</p>
+        <p className="mt-1 text-[17px] text-ink-soft">We will get back to you soon.</p>
       </div>
     );
   }
 
+  const placeholder = intent === "visit" && !prefill ? VISIT_PLACEHOLDER : DEFAULT_PLACEHOLDER;
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <Input
-        label="Name"
-        name="name"
-        value={form.name}
-        onChange={handleChange}
-        isRequired
-        placeholder="Jane Smith"
-        classNames={{
-          input: "bg-white",
-          inputWrapper: "border border-slate-200 hover:border-slate-300",
-        }}
-      />
-      <Input
-        label="Email"
-        name="email"
-        type="email"
-        value={form.email}
-        onChange={handleChange}
-        isRequired
-        placeholder="jane@example.com"
-        classNames={{
-          input: "bg-white",
-          inputWrapper: "border border-slate-200 hover:border-slate-300",
-        }}
-      />
-      <Textarea
-        label="Message"
-        name="message"
-        value={form.message}
-        onChange={handleChange}
-        isRequired
-        placeholder="I'd like to learn more about your programs..."
-        minRows={5}
-        classNames={{
-          input: "bg-white resize-none",
-          inputWrapper: "border border-slate-200 hover:border-slate-300",
-        }}
-      />
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div>
+        <label htmlFor="contact-intent" className="label field-label">What can we help with?</label>
+        <select
+          id="contact-intent"
+          name="intent"
+          className="field"
+          value={intent}
+          onChange={(e) => setIntent(parseIntent(e.target.value))}
+        >
+          {INTENTS.map((i) => (
+            <option key={i.value} value={i.value}>{i.label}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="contact-name" className="label field-label">Name</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          className="field"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </div>
+      <div>
+        <label htmlFor="contact-email" className="label field-label">Email</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          className="field"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <div>
+        <label htmlFor="contact-message" className="label field-label">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows={5}
+          required
+          className="field"
+          placeholder={placeholder}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+        />
+      </div>
       {status === "error" && (
-        <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">{errorMsg}</p>
+        <p role="alert" className="rounded-[8px] bg-star/25 px-4 py-3 text-[16px] font-bold text-ink">
+          {errorMsg}
+        </p>
       )}
-      <Button
-        type="submit"
-        isLoading={status === "loading"}
-        className="w-full bg-[#0a1628] text-white font-bold py-3 rounded-md"
-      >
-        Send Message
-      </Button>
+      <button type="submit" disabled={status === "loading"} className="btn btn-ink w-full disabled:opacity-70">
+        {status === "loading" ? "Sending..." : "Send message"}
+      </button>
     </form>
   );
 }
 
+/** Remounts the form when the link's intent or message changes while the page stays open. */
+function ContactFormKeyed() {
+  const searchParams = useSearchParams();
+  const key = `${searchParams.get("intent") ?? ""}|${searchParams.get("message") ?? ""}`;
+  return <ContactFormInner key={key} />;
+}
+
 export default function ContactForm() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse bg-slate-100 rounded-xl" />}>
-      <ContactFormInner />
+    <Suspense fallback={<div className="h-64" aria-hidden="true" />}>
+      <ContactFormKeyed />
     </Suspense>
   );
 }

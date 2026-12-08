@@ -1,56 +1,121 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans);
+@theme {
+  --color-royal: #1b3bb3;
+  --color-royal-deep: #0f2478;
+  --color-star: #ffd428;
+  --color-paper: #f6f4ee;
+  --color-ink: #11163a;
+  --color-ink-soft: #4b5173;
+  --color-on-royal: #cfd8ff;
 }
 
-:root {
-  --background: #fdfaf6;
-  --foreground: #1e293b;
-  --navy: #0a1628;
-  --gold: #fbbf24;
-  --cream: #f5f0e8;
-  --soft-blue: #e8f0fe;
-  --radius: 0.375rem;
-  --font-display: var(--font-playfair);
+@theme inline {
+  --font-sans: var(--font-archivo), sans-serif;
 }
 
 @layer base {
   * { box-sizing: border-box; }
-  body { @apply bg-background text-foreground; }
   html { @apply font-sans; }
+  body { background: var(--color-paper); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-royal); outline-offset: 3px; }
+  .on-royal :focus-visible { outline-color: var(--color-star); }
 }
 
-/* ── Keyframe Animations ── */
+@layer components {
+  /* Display numerals and headings */
+  .display {
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
+  /* Small uppercase labels */
+  .label {
+    font-size: 13px;
+    font-weight: 800;
+    font-stretch: 112%;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Pill buttons */
+  .btn {
+    display: inline-block;
+    border-radius: 999px;
+    font-weight: 800;
+    padding: 14px 24px;
+    text-align: center;
+    transition: transform 80ms ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-sm { padding: 9px 14px; font-size: 14px; white-space: nowrap; }
+  .btn-star { background: var(--color-star); color: var(--color-ink); }
+  .btn-ghost { border: 2px solid rgb(255 255 255 / 0.55); color: #fff; padding: 12px 22px; }
+  .btn-ink { background: var(--color-ink); color: #fff; }
+
+  /* Layout */
+  .rule { border-top: 2px solid var(--color-ink); }
+  .wrap { max-width: 1160px; margin-inline: auto; padding-inline: 40px; }
+  @media (max-width: 639px) {
+    .wrap { padding-inline: 18px; }
+  }
+  .prose-measure { max-width: 62ch; }
+  .legal-prose > * + * {
+    margin-top: 16px;
+  }
+  .legal-prose > * + h2 {
+    margin-top: 40px;
+  }
+  .legal-prose h2 {
+    border-top: 2px solid var(--color-ink);
+    padding-top: 24px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  /* Form fields */
+  .field-label { display: block; margin-bottom: 6px; }
+  .field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--color-ink);
+    background: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  textarea.field { resize: vertical; }
+
+  .menu-open { animation: menu-open 200ms ease-out both; }
+
+  /* Hero clock lines slide up once */
+  .clock-line { display: block; animation: clock-rise 300ms ease-out both; }
+  .clock-line-2 { animation-delay: 80ms; }
+}
+
+@keyframes clock-rise {
+  from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Utility Classes ── */
-
-.animate-fade-in-up   { animation: fadeInUp 0.55s cubic-bezier(.22,.68,0,1.2) both; }
-
-/* stagger helpers */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
-.delay-600 { animation-delay: 600ms; }
-
-/* display font (Playfair Display) */
-.font-display {
-  font-family: var(--font-display);
+/* Mobile menu opens with a 200ms slide */
+@keyframes menu-open {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* glass card */
-.glass {
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.15);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -3,7 +3,11 @@ import Hero from "@/components/home/hero";
 
 jest.mock("next/image", () => ({
   __esModule: true,
-  default: (props: Record<string, unknown>) => <img {...props} />,
+  default: ({ priority, ...props }: Record<string, unknown>) => {
+    void priority;
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img {...props} />;
+  },
 }));
 jest.mock("next/link", () => ({
   __esModule: true,
@@ -13,26 +17,43 @@ jest.mock("next/link", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the headline text", () => {
+  it("names the opening hours as the main heading", () => {
     render(<Hero />);
-    expect(screen.getByText("Where Every Child")).toBeInTheDocument();
-    expect(screen.getByText("Becomes a Star")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Open 6:00 AM to 6:30 PM" }),
+    ).toBeInTheDocument();
   });
 
-  it("renders the enrollment CTA linking to /enroll", () => {
+  it("shows the sub-headline", () => {
     render(<Hero />);
-    const cta = screen.getByRole("link", { name: /start enrollment/i });
-    expect(cta).toHaveAttribute("href", "/enroll");
+    expect(
+      screen.getByText("Open before your shift starts. Still here when it ends."),
+    ).toBeInTheDocument();
   });
 
-  it("renders the hero photo", () => {
+  it("links Book a visit to the visit contact form", () => {
     render(<Hero />);
-    expect(screen.getByAltText("All Star Kids Academy facility")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Book a visit" })).toHaveAttribute(
+      "href",
+      "/contact?intent=visit",
+    );
   });
 
-  it("does not render decorative floating orb elements", () => {
-    const { container } = render(<Hero />);
-    const orbs = container.querySelectorAll("[class*='animate-float']");
-    expect(orbs).toHaveLength(0);
+  it("links Start enrollment to /enroll", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: "Start enrollment" })).toHaveAttribute(
+      "href",
+      "/enroll",
+    );
+  });
+
+  it("shows the bus photo", () => {
+    render(<Hero />);
+    expect(screen.getByAltText("An All Star Kids Academy bus")).toBeInTheDocument();
+  });
+
+  it("no longer carries the old headline", () => {
+    render(<Hero />);
+    expect(screen.queryByText(/Becomes a Star/)).not.toBeInTheDocument();
   });
 });

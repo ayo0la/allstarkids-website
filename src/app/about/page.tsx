@@ -1,106 +1,119 @@
-import { staff } from "@/data/staff";
+import Image from "next/image";
 import Link from "next/link";
-import { School, Heart, Handshake, Sprout, Medal } from "lucide-react";
+import { school } from "@/data/school";
+import { formatTime } from "@/lib/school-day";
+import PageHeader from "@/components/page-header";
 
 export const metadata = {
-  title: "About | All Star Kids Academy",
-  description: "Learn about All Star Kids Academy — our story, mission, and the dedicated team behind Decatur's premier early learning center.",
+  title: "Our story | All Star Kids Academy",
+  description:
+    "All Star Kids Academy is a licensed childcare center and approved Georgia Pre-K provider at 4518 Covington Hwy in Decatur.",
 };
 
-const values = [
-  { Icon: Heart,      accentColor: "#f43f5e", title: "Child-Centered",   body: "Every decision we make puts the child's development, safety, and happiness first." },
-  { Icon: Handshake,  accentColor: "#6366f1", title: "Family Partnership", body: "We see ourselves as an extension of your family, keeping communication open and honest." },
-  { Icon: Sprout,     accentColor: "#22c55e", title: "Growth Mindset",    body: "We believe every child can grow and succeed with the right encouragement and environment." },
-  { Icon: Medal,      accentColor: "#f97316", title: "Excellence",        body: "From our curriculum to our facilities, we hold ourselves to the highest standards." },
+const photos = [
+  { src: "/classrooms/pre-k-room.webp", caption: "The Pre-K Room" },
+  { src: "/classrooms/toddlers-room.webp", caption: "The Toddlers Room" },
+  { src: "/classrooms/bus.webp", caption: "One of our buses" },
 ];
 
 export default function AboutPage() {
+  const { director, address, phone } = school;
+  const letter = director?.letter;
+  const portrait = director?.portrait;
+
+  const facts = [
+    { label: "Open", value: `${formatTime(school.opens)} to ${formatTime(school.closes)}` },
+    { label: "Find us", value: `${address.street}, ${address.city}, ${address.state} ${address.zip}` },
+    { label: "Call", value: phone.display, href: phone.href },
+    { label: "Ages", value: school.ages },
+  ];
+
   return (
-    <main className="bg-[#fdfaf6] min-h-screen">
-      {/* Page header */}
-      <section className="bg-[#0a1628] py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-blue-300 text-sm font-bold uppercase tracking-widest mb-2">Our Story</p>
-          <h1 className="text-4xl md:text-5xl font-black text-white">About All Star Kids</h1>
-        </div>
-      </section>
+    <main>
+      <PageHeader title="Our story" />
 
-      {/* Mission */}
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="animate-fade-in-up">
-            <h2 className="text-3xl font-black text-[#0a1628] mb-4">Our Mission</h2>
-            <p className="text-slate-600 leading-relaxed mb-4">
-              All Star Kids Academy was founded with one simple belief: every child deserves a safe, nurturing space to explore, learn, and grow. Located in Decatur, GA, we've been serving families in the Atlanta metro area with comprehensive early childhood education and care.
-            </p>
-            <p className="text-slate-600 leading-relaxed">
-              Your success is our priority. We provide a personal approach, tailoring learning methods to each child's individual needs — because no two stars shine the same way.
-            </p>
-          </div>
-          {/* Placeholder visual */}
-          <div className="animate-fade-in-up delay-200 bg-[#e8f0fe] rounded-3xl aspect-video flex items-center justify-center">
-            <School size={64} strokeWidth={1.5} className="text-[#0a1628]/60" />
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="bg-[#f5f0e8] py-14 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-black text-[#0a1628] mb-10 text-center">Our Values</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5">
-            {values.map(({ Icon, accentColor, title, body }, i) => (
-              <div key={title} className={`bg-white rounded-2xl p-6 shadow-sm animate-fade-in-up delay-${(i + 1) * 100}`}>
-                <div
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 10,
-                    background: `${accentColor}18`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: 12,
-                  }}
-                >
-                  <Icon size={20} color={accentColor} strokeWidth={2} />
-                </div>
-                <h3 className="font-extrabold text-[#0a1628] mb-2">{title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{body}</p>
+      <section className="rule">
+        <div className={`wrap grid gap-8 py-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10 md:py-14 ${
+          portrait ? "lg:grid-cols-[220px_minmax(0,1fr)_260px]" : ""
+        }`}>
+          <dl className="min-w-0 break-words">
+            {facts.map((f) => (
+              <div key={f.label} className="rule py-3">
+                <dt className="label">{f.label}</dt>
+                <dd className="mt-1 text-[17px] font-bold">
+                  {f.href ? (
+                    <a href={f.href} className="text-royal underline underline-offset-4">
+                      {f.value}
+                    </a>
+                  ) : (
+                    f.value
+                  )}
+                </dd>
               </div>
             ))}
+          </dl>
+
+          <div className="min-w-0 break-words">
+            {letter && letter.length > 0 && director ? (
+              <>
+                <p className="display text-[32px] text-royal">Dear parent,</p>
+                {letter.map((para, i) => (
+                  <p key={i} className="prose-measure mt-5 text-[19px]">
+                    {para}
+                  </p>
+                ))}
+                <p className="mt-6 text-[19px] font-extrabold">{director.name}</p>
+                <p className="text-[15px] text-ink-soft">{director.title}</p>
+              </>
+            ) : (
+              <>
+                <h2 className="text-[34px] font-extrabold leading-[1.1] md:text-[40px]">
+                  A family-run school on Covington Highway
+                </h2>
+                <p className="prose-measure mt-5 text-[19px]">
+                  All Star Kids Academy cares for children from 12 weeks to 12 years old, in seven
+                  classrooms at 4518 Covington Hwy in Decatur. We are a licensed childcare center and
+                  an approved Georgia Pre-K provider.
+                </p>
+                <Link href="/contact?intent=visit" className="btn btn-ink mt-7">
+                  Book a visit
+                </Link>
+              </>
+            )}
           </div>
+
+          {portrait && director && (
+            <div className="relative aspect-[4/5] w-full max-w-[260px] overflow-hidden rounded-[8px] md:col-span-2 lg:col-span-1">
+              <Image
+                src={portrait}
+                alt={director.name}
+                fill
+                sizes="260px"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Staff */}
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <h2 className="text-3xl font-black text-[#0a1628] mb-10 text-center">Meet Our Team</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-          {staff.map((s, i) => (
-            <div key={s.id} className={`text-center animate-fade-in-up delay-${(i + 1) * 100}`}>
-              {/* Photo placeholder */}
-              <div className="w-full aspect-[4/3] bg-[#e8f0fe] rounded-2xl flex items-center justify-center mb-4">
-                <span className="text-4xl font-black text-[#0a1628]/30">{s.initials}</span>
+      <section className="rule">
+        <div className="wrap grid grid-cols-1 gap-6 py-10 sm:grid-cols-3 md:py-14">
+          {photos.map((p, i) => (
+            <figure key={p.src} className="min-w-0">
+              <div className="relative aspect-[4/3] w-full max-w-full overflow-hidden rounded-[8px]">
+                <Image
+                  src={p.src}
+                  alt={p.caption}
+                  fill
+                  priority={i === 0}
+                  sizes="(max-width: 640px) 100vw, 360px"
+                  className="object-cover"
+                />
               </div>
-              <p className="font-extrabold text-[#0a1628]">{s.name}</p>
-              <p className="text-xs text-[#fbbf24] font-bold uppercase tracking-wide mb-2">{s.title}</p>
-              <p className="text-sm text-slate-500 leading-relaxed">{s.bio}</p>
-            </div>
+              <figcaption className="mt-3 text-[15px] font-bold">{p.caption}</figcaption>
+            </figure>
           ))}
         </div>
-      </section>
-
-      {/* CTA */}
-      <section className="bg-[#0a1628] py-12 px-6 text-center">
-        <h2 className="text-2xl font-black text-white mb-2">Come see us in person</h2>
-        <p className="text-blue-200 mb-6">We'd love to show you around and answer your questions.</p>
-        <Link
-          href="/contact"
-          className="bg-[#fbbf24] text-[#0a1628] hover:brightness-110 transition-[filter] inline-block font-black text-base px-8 py-3.5 rounded-md"
-        >
-          Get in Touch →
-        </Link>
       </section>
     </main>
   );
