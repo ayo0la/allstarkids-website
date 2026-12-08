@@ -3,15 +3,17 @@ import type { ReactNode } from "react";
 /** Shared layout for the privacy policy and terms pages. */
 export default function LegalPage({ eyebrow, title, updated, children }: { eyebrow: string; title: string; updated: string; children: ReactNode }) {
   return (
-    <main className="bg-[#fdfaf6] min-h-screen">
-      <section className="bg-[#0a1628] py-16 px-6">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-blue-300 text-sm font-bold uppercase tracking-widest mb-2">{eyebrow}</p>
-          <h1 className="text-4xl md:text-5xl font-black text-white">{title}</h1>
-          <p className="text-blue-200 text-sm mt-4">Last updated {updated}</p>
+    <main>
+      <section className="on-royal bg-royal text-white">
+        <div className="wrap py-12 md:py-16">
+          <p className="label">{eyebrow}</p>
+          <h1 className="display mt-3 text-left break-words" style={{ fontSize: "clamp(36px, 6vw, 72px)" }}>
+            {title}
+          </h1>
+          <p className="mt-5 text-[15px] text-on-royal">Last updated {updated}</p>
         </div>
       </section>
-      <article className="max-w-3xl mx-auto px-6 py-12 text-slate-700 leading-relaxed space-y-4 [&_h2]:text-2xl [&_h2]:font-black [&_h2]:text-[#0a1628] [&_h2]:pt-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-[#2563eb] [&_a]:underline">
+      <article className="legal-prose wrap max-w-[calc(68ch+80px)] break-words py-10 text-[17px] leading-relaxed text-ink md:py-14 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-2">
         {children}
       </article>
     </main>

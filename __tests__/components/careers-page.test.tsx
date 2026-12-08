@@ -47,10 +47,22 @@ describe("CareersPage", () => {
     expect(screen.getByText(/Bus Driver/i)).toBeInTheDocument();
   });
 
-  it("renders Apply Now links for each opening", async () => {
+  it("renders Apply now links for each opening", async () => {
     render(await CareersPage());
     const applyLinks = screen.getAllByRole("link", { name: /apply now/i });
     expect(applyLinks).toHaveLength(3);
+    expect(applyLinks[0]).toHaveAttribute("href", expect.stringContaining("/careers/apply?role="));
+    expect(applyLinks[0]).toHaveAttribute("target", "_blank");
+    expect(applyLinks[0]).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it("links to the careers question form and drops the old pitch", async () => {
+    render(await CareersPage());
+    expect(screen.getByRole("link", { name: "Send us a message" })).toHaveAttribute(
+      "href",
+      "/contact?intent=careers",
+    );
+    expect(screen.queryByText("Why work at All Star Kids?")).not.toBeInTheDocument();
   });
 
   it("shows empty state when no openings are returned", async () => {

@@ -1,74 +1,82 @@
-import { programs } from "@/data/programs";
-import ProgramCard from "@/components/program-card";
 import Image from "next/image";
+import Link from "next/link";
+import { rooms } from "@/data/rooms";
+import { programs } from "@/data/programs";
+import PageHeader from "@/components/page-header";
 
 export const metadata = {
-  title: "Programs | All Star Kids Academy",
-  description: "Explore our programs for ages 1–12: Infant & Toddler, Preschool, Georgia Pre-K, After School, and Summer Camp.",
+  title: "Rooms and programs | All Star Kids Academy",
+  description:
+    "Seven classrooms for ages 12 weeks to 12 years, plus Georgia Pre-K, after school and summer camp.",
 };
 
 export default function ProgramsPage() {
   return (
-    <main className="bg-[#fdfaf6] min-h-screen">
-      {/* Page header */}
-      <section className="bg-[#0a1628] py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-blue-300 text-sm font-bold uppercase tracking-widest mb-2">What We Offer</p>
-          <h1 className="text-4xl md:text-5xl font-black text-white">Our Programs</h1>
-          <p className="text-blue-200 mt-3 max-w-xl">
-            From infants to preteens — structured, loving programs designed for every stage of childhood.
-          </p>
-        </div>
-      </section>
+    <main>
+      <PageHeader
+        title="The rooms"
+        lede="Seven classrooms, each for one age group. Here is what each one looks like."
+      />
 
-      {/* Program cards */}
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {programs.map((p, i) => (
-            <div key={p.id} className={`animate-fade-in-up delay-${(i + 1) * 100}`}>
-              <ProgramCard program={p} />
+      {rooms.map((room, i) => (
+        <section key={room.id} id={room.id} className="rule scroll-mt-6">
+          <div className="wrap grid items-center gap-6 py-10 md:grid-cols-2 md:gap-12 md:py-14">
+            <div
+              className={`relative aspect-[4/3] w-full max-w-full overflow-hidden rounded-[8px] ${
+                i % 2 === 1 ? "md:order-2" : ""
+              }`}
+            >
+              <Image
+                src={room.photo}
+                alt={`The ${room.name}`}
+                fill
+                priority={i === 0}
+                sizes="(max-width: 767px) 100vw, 540px"
+                className="object-cover"
+              />
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* All Classrooms Gallery */}
-      <section className="bg-[#f5f0e8] py-14 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-black text-[#0a1628] mb-2">Our Classrooms</h2>
-          <p className="text-slate-500 mb-8">Every room is designed with your child's growth and safety in mind.</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[
-              { src: "/classrooms/infant-room.webp",      label: "Infant Room" },
-              { src: "/classrooms/toddlers-room.webp",    label: "Toddlers Room" },
-              { src: "/classrooms/explorers-room.webp",   label: "Explorers Room (2–2.5 yrs)" },
-              { src: "/classrooms/busy-bees.webp",        label: "Busy Bees (2.5–3 yrs)" },
-              { src: "/classrooms/gummy-bears.webp",      label: "Gummy Bears (3–5 yrs)" },
-              { src: "/classrooms/pre-k-room.webp",       label: "Pre-K Room" },
-              { src: "/classrooms/school-age-room.webp",  label: "School Age Room" },
-              { src: "/classrooms/bus.webp",              label: "Transportation" },
-            ].map(({ src, label }) => (
-              <div key={src} className="relative aspect-[4/3] rounded-xl overflow-hidden">
-                <Image src={src} alt={label} fill className="object-cover" sizes="(max-width: 768px) 50vw, 25vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-3">
-                  <span className="text-white text-xs font-bold leading-tight">{label}</span>
-                </div>
-              </div>
-            ))}
+            <div className="min-w-0 break-words">
+              <span
+                aria-hidden="true"
+                className="mb-3.5 block h-[10px] w-12 rounded-[3px]"
+                style={{ backgroundColor: room.color }}
+              />
+              <h2 className="text-[40px] font-extrabold leading-[1.05]">{room.name}</h2>
+              {room.ages && (
+                <p data-ages className="display mt-3 text-[24px] text-royal">
+                  {room.ages}
+                </p>
+              )}
+              <p className="prose-measure mt-4 text-[17px] text-ink-soft">{room.description}</p>
+            </div>
           </div>
+        </section>
+      ))}
+
+      <section className="rule">
+        <div className="wrap py-10 md:py-14">
+          <h2 className="label mb-5">Programs</h2>
+          <ul className="max-w-[760px]">
+            {programs.map((p) => (
+              <li key={p.id} id={p.id} className="rule scroll-mt-6 py-5">
+                <h3 className="text-[22px] font-extrabold leading-tight">{p.name}</h3>
+                {p.ages && <p className="mt-1 text-[15px] font-bold text-royal">{p.ages}</p>}
+                <p className="prose-measure mt-2 text-[17px] text-ink-soft">{p.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-white border-t border-slate-100 py-12 px-6 text-center">
-        <h2 className="text-2xl font-black text-[#0a1628] mb-2">Ready to get started?</h2>
-        <p className="text-slate-500 mb-6">Enrollment takes about 10 minutes — start today.</p>
-        <a
-          href="/enroll"
-          className="bg-[#fbbf24] text-[#0a1628] hover:brightness-110 transition-[filter] inline-block font-black text-base px-8 py-3.5 rounded-md"
-        >
-          Enroll Now →
-        </a>
+      <section className="rule">
+        <div className="wrap flex flex-wrap items-center gap-x-8 gap-y-4 py-10 md:py-14">
+          <Link href="/contact?intent=visit" className="btn btn-ink">
+            Book a visit
+          </Link>
+          <Link href="/enroll" className="text-[17px] font-bold text-royal underline underline-offset-4">
+            Start enrollment
+          </Link>
+        </div>
       </section>
     </main>
   );
