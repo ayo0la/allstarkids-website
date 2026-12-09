@@ -43,7 +43,7 @@ describe("AboutPage", () => {
     const text = document.body.textContent ?? "";
     expect(text).toContain("(404) 284-2327");
     expect(text).toContain("4518 Covington Hwy");
-    expect(text).toContain("12 weeks to 12 years");
+    expect(text).toContain("8 weeks to 12 years");
   });
 
   it("shows the family-run fallback while there is no director letter", () => {

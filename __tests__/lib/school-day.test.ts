@@ -44,7 +44,7 @@ describe("isClosedDate", () => {
 
 describe("getDayStatus", () => {
   it("is open on a Wednesday afternoon", () => {
-    expect(getDayStatus(new Date("2026-12-09T19:14:00Z"))).toEqual({
+    expect(getDayStatus(new Date("2026-12-09T19:14:00Z"), { opens: "06:00", closes: "18:30", schedule: [] })).toEqual({
       state: "open",
       timeLabel: "2:14 PM",
       slot: null,
@@ -86,7 +86,9 @@ describe("getDayStatus", () => {
 
 describe("statusLine", () => {
   it("covers the open and closed variants", () => {
-    expect(statusLine(getDayStatus(new Date("2026-12-09T19:14:00Z")))).toBe("Open now until 6:30 PM.");
+    expect(statusLine(getDayStatus(new Date("2026-12-09T19:14:00Z"), { opens: "06:00", closes: "18:30", schedule: [] }))).toBe("Open now until 6:30 PM.");
+    expect(statusLine(getDayStatus(new Date("2026-12-09T19:14:00Z")))).toBe("2:14 PM. Children are having their snack.");
+    expect(statusLine(getDayStatus(new Date("2026-12-09T17:00:00Z")))).toBe("12:00 PM. It is nap time.");
     expect(statusLine(getDayStatus(new Date("2026-12-09T10:00:00Z")))).toBe("Closed now. Doors open today at 6:00 AM.");
     expect(statusLine(getDayStatus(new Date("2026-12-09T23:45:00Z")))).toBe("Closed now. Doors open tomorrow at 6:00 AM.");
     expect(statusLine(getDayStatus(new Date("2026-12-11T23:45:00Z")))).toBe("Closed now. Doors open Monday at 6:00 AM.");

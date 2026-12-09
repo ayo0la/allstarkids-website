@@ -7,7 +7,7 @@ import PageHeader from "@/components/page-header";
 export const metadata = {
   title: "Rooms and programs | All Star Kids Academy",
   description:
-    "Seven classrooms for ages 12 weeks to 12 years, plus Georgia Pre-K, after school and summer camp.",
+    "Seven classrooms for ages 8 weeks to 12 years, plus Georgia Pre-K, after school and summer camp.",
 };
 
 export default function ProgramsPage() {

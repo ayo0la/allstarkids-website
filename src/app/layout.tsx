@@ -14,7 +14,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "All Star Kids Academy | Childcare and Georgia Pre-K in Decatur, GA",
   description:
-    "Childcare and Georgia Pre-K for ages 12 weeks to 12 years at 4518 Covington Hwy, Decatur. Open Monday to Friday, 6:00 AM to 6:30 PM.",
+    "Childcare and Georgia Pre-K for ages 8 weeks to 12 years at 4518 Covington Hwy, Decatur. Open Monday to Friday, 6:00 AM to 6:30 PM.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

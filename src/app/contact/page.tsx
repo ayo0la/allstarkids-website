@@ -7,7 +7,7 @@ import { formatTime } from "@/lib/school-day";
 const faqs = [
   {
     question: "What happens if a parent does not pick their child up on time?",
-    answer: "Our staff will reach out to the parent(s) and wait until their arrival.",
+    answer: "Pickup is any time until 6:30 PM. After 6:30 PM, our staff will reach out to the parent(s) and wait until their arrival, and there is a one-time $45 late pickup fee for that day.",
   },
   {
     question: "How fast can I enroll my child?",
