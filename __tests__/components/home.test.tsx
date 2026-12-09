@@ -31,8 +31,28 @@ describe("DayTimeline", () => {
     expect(screen.getByText("Doors open")).toBeInTheDocument();
     expect(screen.getByText("6:30 PM")).toBeInTheDocument();
     expect(screen.getByText("Last pickup")).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem")).toHaveLength(2);
-    expect(screen.getByText("Closed weekends and public holidays.")).toBeInTheDocument();
+    expect(screen.getByText("Nap time")).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(school.schedule.length);
+    expect(screen.getByText("Times vary a little by classroom. Closed weekends and public holidays.")).toBeInTheDocument();
+  });
+
+  it("marks the row for the current part of the day", () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date("2026-12-09T17:00:00Z"));
+    render(<DayTimeline schedule={school.schedule} />);
+    const current = screen.getAllByRole("listitem").filter((li) => li.getAttribute("aria-current") === "time");
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent("Nap time");
+    expect(current[0]).toHaveTextContent("Now");
+    jest.useRealTimers();
+  });
+
+  it("marks no row when the school is closed", () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date("2026-12-12T15:00:00Z"));
+    render(<DayTimeline schedule={school.schedule} />);
+    expect(screen.getAllByRole("listitem").filter((li) => li.hasAttribute("aria-current"))).toHaveLength(0);
+    jest.useRealTimers();
   });
 
   it("renders nothing for an empty schedule", () => {
@@ -74,7 +94,7 @@ describe("RoomsStrip", () => {
     render(<RoomsStrip />);
     for (const room of rooms) expect(screen.getByText(room.name)).toBeInTheDocument();
     expect(rooms).toHaveLength(7);
-    expect(screen.getByText("12 weeks to 12 months")).toBeInTheDocument();
+    expect(screen.getByText("8 weeks to 12 months")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "See the room" })[0]).toHaveAttribute(
       "href",
       "/programs#infant",

@@ -71,7 +71,7 @@ export default function AboutPage() {
                   A family-run school on Covington Highway
                 </h2>
                 <p className="prose-measure mt-5 text-[19px]">
-                  All Star Kids Academy cares for children from 12 weeks to 12 years old, in seven
+                  All Star Kids Academy cares for children from 8 weeks to 12 years old, in seven
                   classrooms at 4518 Covington Hwy in Decatur. We are a licensed childcare center and
                   an approved Georgia Pre-K provider.
                 </p>

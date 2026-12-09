@@ -9,7 +9,7 @@ describe("NowMarker", () => {
   it("shows the open line during school hours", () => {
     jest.setSystemTime(new Date("2026-12-09T19:14:00Z"));
     render(<NowMarker />);
-    expect(screen.getByRole("status")).toHaveTextContent("Open now until 6:30 PM.");
+    expect(screen.getByRole("status")).toHaveTextContent("2:14 PM. Children are having their snack.");
   });
 
   it("shows the closed line on a weekend", () => {
@@ -28,7 +28,7 @@ describe("NowMarker", () => {
   it("updates every minute", () => {
     jest.setSystemTime(new Date("2026-12-09T23:29:30Z"));
     render(<NowMarker />);
-    expect(screen.getByRole("status")).toHaveTextContent("Open now until 6:30 PM.");
+    expect(screen.getByRole("status")).toHaveTextContent("6:29 PM. Children are playing until pickup.");
     act(() => {
       jest.advanceTimersByTime(60_000);
     });

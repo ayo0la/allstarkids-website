@@ -22,6 +22,6 @@ describe("school data", () => {
   });
 
   it("states the ages served", () => {
-    expect(school.ages).toBe("12 weeks to 12 years");
+    expect(school.ages).toBe("8 weeks to 12 years");
   });
 });

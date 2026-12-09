@@ -11,7 +11,7 @@ export const rooms: Room[] = [
   {
     id: "infant",
     name: "Infant Room",
-    ages: "12 weeks to 12 months",
+    ages: "8 weeks to 12 months",
     color: "#8ec3e6",
     photo: "/classrooms/infant-room.webp",
     description: "Cribs along the wall, a rocking chair, and a big blue rug for floor time.",

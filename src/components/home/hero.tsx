@@ -21,7 +21,7 @@ export default function Hero() {
             Open before your shift starts. Still here when it ends.
           </p>
           <p className="text-on-royal mb-[26px] max-w-[46ch] text-[17px]">
-            Childcare and Georgia Pre-K for ages 12 weeks to 12 years, on Covington Highway in
+            Childcare and Georgia Pre-K for ages 8 weeks to 12 years, on Covington Highway in
             Decatur. Monday to Friday.
           </p>
           <div className="flex flex-wrap gap-3 pb-[26px] md:pb-10">
